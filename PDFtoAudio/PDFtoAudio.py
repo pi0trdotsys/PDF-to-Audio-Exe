@@ -2,6 +2,9 @@ import os
 from PyPDF2 import PdfReader
 import pyttsx3
 
+# The studio logo as plain text, because a console cannot show a picture
+print("{N.} NullPointer Studio\n")
+
 # Get the PDF file name from the user
 file_name = input("Enter the name of the PDF file (without extension) in the current directory: ") + ".pdf"
 
