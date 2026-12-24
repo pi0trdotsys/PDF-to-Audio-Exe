@@ -20,7 +20,9 @@ PDF to Audio czyta książkę, dokument lub artykuł głosem wbudowanym w system
 
 | Wybierz PDF | Nagranie jest gotowe |
 |:---:|:---:|
-| <img src="images/screenshot.png" width="360" alt="Małe okno PDF to Audio Converter z jednym przyciskiem: Select PDF and Convert to Audio"> | <img src="images/screenshot_2.png" width="440" alt="Komunikat: tekst zapisano jako plik .mp3 w tym samym folderze co PDF"> |
+| <img src="images/pl/screenshot.png" width="360" alt="Małe okno z jednym przyciskiem: Wybierz PDF i zamień na dźwięk"> | <img src="images/pl/screenshot_2.png" width="300" alt="Komunikat: tekst zapisano jako plik .mp3 w tym samym folderze co PDF"> |
+
+Zrzuty pokazują program na Macu, z przykładowym plikiem. Na Windowsie okno wygląda jak w innych programach tego systemu.
 
 ## Funkcje
 
@@ -29,6 +31,7 @@ PDF to Audio czyta książkę, dokument lub artykuł głosem wbudowanym w system
 - **Mowa bez internetu:** pyttsx3 używa głosu zainstalowanego w systemie, więc nie potrzebujesz konta ani połączenia z siecią.
 - **Łatwo znaleźć wynik:** nagranie ma tę samą nazwę co PDF i trafia do tego samego folderu.
 - **Jasne komunikaty:** program mówi, kiedy plik jest gotowy albo że w PDF-ie nie ma tekstu do przeczytania.
+- **Po polsku i po angielsku:** program mówi w języku systemu. W oknie zmienisz go małym przełącznikiem, a w konsoli opcją `--lang pl` lub `--lang en`.
 - **Gotowe programy dla Windowsa:** pliki `.exe` powstały w PyInstallerze i są częścią tego repozytorium.
 
 ## Jak zacząć
@@ -54,7 +57,7 @@ python PDFtoAudio/PDFtoAudio.py         # wersja konsolowa
 
 ## Obsługa
 
-**Wersja okienkowa:** kliknij **Select PDF and Convert to Audio** i wybierz plik. Gdy nagranie będzie gotowe, pojawi się komunikat.
+**Wersja okienkowa:** kliknij **Wybierz PDF i zamień na dźwięk** i wybierz plik. Gdy nagranie będzie gotowe, pojawi się komunikat.
 
 **Wersja konsolowa:** połóż PDF w tym samym folderze co program, otwórz tam terminal i uruchom:
 
@@ -74,13 +77,20 @@ Wpisz nazwę PDF-a bez rozszerzenia. Nagranie zapisze się obok niego.
 
 ## Dla deweloperów
 
-Każda wersja to jeden plik: `PDFtoAudioGUI/PDFtoAudioGUI.py` i `PDFtoAudio/PDFtoAudio.py`. GitHub Actions sprawdza ich składnię w każdym pull requeście (`python -m compileall`). Innych testów nie ma.
+Każda wersja to jeden plik: `PDFtoAudioGUI/PDFtoAudioGUI.py` i `PDFtoAudio/PDFtoAudio.py`. Teksty obu w języku polskim i angielskim są w `i18n.py`. GitHub Actions sprawdza składnię w każdym pull requeście (`python -m compileall`) i uruchamia testy:
+
+```bash
+python -m unittest discover -s tests
+```
+
+Testy obejmują teksty i wybór języka. Samej mowy nie sprawdzają.
 
 ## Status projektu
 
 Stabilny, zmiany są rzadkie. Znane ograniczenia:
 
 - **Nagranie nie jest prawdziwym MP3.** Nazwa pliku kończy się na `.mp3`, ale silnik mowy Windowsa zapisuje w nim dźwięk WAV. Jeśli odtwarzacz odrzuci plik, zmień rozszerzenie na `.wav`.
+- **Gotowe pliki `.exe` są tylko po angielsku.** Powstały, zanim program dostał polski interfejs i ekran startowy. Obie nowości działają na razie w wersji ze źródeł.
 - Skanów bez warstwy tekstowej nie da się przeczytać.
 - Program używa domyślnego głosu systemu i stałego tempa. Najpierw ustaw głos w języku dokumentu.
 - Okno nie reaguje, dopóki zamiana się nie skończy.

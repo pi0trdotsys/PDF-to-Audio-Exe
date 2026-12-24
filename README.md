@@ -20,7 +20,9 @@ PDF to Audio reads a book, document or article with the voice built into your sy
 
 | Choose a PDF | The audio file is ready |
 |:---:|:---:|
-| <img src="images/screenshot.png" width="360" alt="Small window called PDF to Audio Converter with one button: Select PDF and Convert to Audio"> | <img src="images/screenshot_2.png" width="440" alt="Message: the text has been saved as an .mp3 file in the same directory as the PDF file"> |
+| <img src="images/en/screenshot.png" width="360" alt="Small window called PDF to Audio Converter with one button: Select PDF and Convert to Audio"> | <img src="images/en/screenshot_2.png" width="300" alt="Message: the text has been saved as an .mp3 file in the same directory as the PDF file"> |
+
+The screenshots show the program on a Mac with a sample file. On Windows the window looks like other Windows programs.
 
 ## Features
 
@@ -29,6 +31,7 @@ PDF to Audio reads a book, document or article with the voice built into your sy
 - **Offline speech:** pyttsx3 uses the voice installed in your system, so you need no account and no internet connection.
 - **Easy to find:** the audio file has the same name as the PDF and is saved in the same folder.
 - **Clear messages:** the program tells you when the file is ready or when the PDF has no text to read.
+- **Polish and English:** the program follows your system language. Change it with the small switch in the window, or with `--lang pl` or `--lang en` in the console.
 - **Ready-made Windows programs:** the `.exe` files were built with PyInstaller and are part of this repository.
 
 ## Getting started
@@ -74,13 +77,20 @@ Type the name of the PDF without the extension. The audio file is saved next to 
 
 ## Development
 
-Each version is a single file: `PDFtoAudioGUI/PDFtoAudioGUI.py` and `PDFtoAudio/PDFtoAudio.py`. GitHub Actions checks their syntax on every pull request (`python -m compileall`). There are no other tests.
+Each version is a single file: `PDFtoAudioGUI/PDFtoAudioGUI.py` and `PDFtoAudio/PDFtoAudio.py`. The texts of both, in English and Polish, are in `i18n.py`. GitHub Actions checks the syntax on every pull request (`python -m compileall`) and runs the tests:
+
+```bash
+python -m unittest discover -s tests
+```
+
+The tests cover the texts and the choice of language. They do not check the speech itself.
 
 ## Project status
 
 Stable, with low activity. Known limitations:
 
 - **The audio is not a real MP3.** The file name ends in `.mp3`, but the Windows speech engine writes WAV audio into it. If a player refuses the file, change the extension to `.wav`.
+- **The ready-made `.exe` files are in English only.** They were built before the program got its Polish interface and start screen. For now both work in the version run from source.
 - Scanned pages without a text layer cannot be read.
 - The program uses the default system voice at a fixed speed. Set a voice in the language of the document first.
 - The window does not respond until the conversion ends.
