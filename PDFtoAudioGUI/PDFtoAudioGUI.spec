@@ -1,9 +1,10 @@
 # -*- mode: python ; coding: utf-8 -*-
+import os
 
 
 a = Analysis(
     ['PDFtoAudioGUI.py'],
-    pathex=[],
+    pathex=[os.path.dirname(SPECPATH)],  # the shared i18n.py
     binaries=[],
     datas=[],
     hiddenimports=[],
@@ -35,5 +36,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['music_audio_7173.ico'],
+    icon=['../music_audio_7173.ico'],
 )

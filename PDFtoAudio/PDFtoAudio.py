@@ -1,12 +1,26 @@
-import os 
+import argparse
+import os
+import sys
 from PyPDF2 import PdfReader
 import pyttsx3
+
+# The texts are shared with the window version and lie one folder higher
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from i18n import LANGUAGES, load_choice, set_language, t
+
+# Polish, English or the language chosen in the window version
+set_language(load_choice())
+parser = argparse.ArgumentParser()
+parser.add_argument("--lang", choices=LANGUAGES, help=t("help_lang"))
+language = parser.parse_args().lang
+if language:
+    set_language(language)
 
 # The studio logo as plain text, because a console cannot show a picture
 print("{N.} NullPointer Studio\n")
 
 # Get the PDF file name from the user
-file_name = input("Enter the name of the PDF file (without extension) in the current directory: ") + ".pdf"
+file_name = input(t("ask_name")) + ".pdf"
 
 # Path to the current directory
 current_directory = os.getcwd()
@@ -16,7 +30,7 @@ pdf_path = os.path.join(current_directory, file_name)
 
 # Check if the file exists
 if os.path.exists(pdf_path):
-    print(f"The file '{file_name}' is located in the current directory.")
+    print(t("found", file=file_name))
     
     # Read text from the PDF file
     reader = PdfReader(pdf_path)
@@ -39,8 +53,8 @@ if os.path.exists(pdf_path):
         engine.save_to_file(text, mp3_path)
         engine.runAndWait()
         
-        print(f"The text has been saved as {mp3_output} in the current directory.")
+        print(t("saved_here", file=mp3_output))
     else:
-        print("The PDF file does not contain any text to read.")
+        print(t("no_text"))
 else:
-    print(f"The file '{file_name}' was not found in the current directory.")
+    print(t("not_found", file=file_name))

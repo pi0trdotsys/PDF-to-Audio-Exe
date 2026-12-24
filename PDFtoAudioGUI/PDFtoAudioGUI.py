@@ -7,6 +7,10 @@ import time
 import tkinter as tk
 from tkinter import filedialog, messagebox
 
+# The texts are shared with the console version and lie one folder higher
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from i18n import CHOICES, load_choice, save_choice, set_language, t
+
 # Colors of the program icon
 ORANGE = "#ff9a1c"
 SHADE = "#d97400"
@@ -25,14 +29,14 @@ def load_libraries():
 
 def convert_pdf_to_audio():
     # Open file dialog to select a PDF file
-    pdf_path = filedialog.askopenfilename(title="Select a PDF file", filetypes=[("PDF files", "*.pdf")])
+    pdf_path = filedialog.askopenfilename(title=t("select_pdf"), filetypes=[(t("pdf_files"), "*.pdf")])
     
     if not pdf_path:  # If no file is selected, return
         return
 
     # Check if the selected file is a PDF
     if not pdf_path.endswith('.pdf'):
-        messagebox.showerror("Invalid File", "Please select a valid PDF file.")
+        messagebox.showerror(t("invalid_title"), t("invalid"))
         return
 
     # Read text from the PDF file
@@ -61,11 +65,11 @@ def convert_pdf_to_audio():
             engine.save_to_file(text, mp3_path)
             engine.runAndWait()
 
-            messagebox.showinfo("Success", f"The text has been saved as {mp3_output} in the same directory as the PDF file.")
+            messagebox.showinfo(t("success_title"), t("success", file=mp3_output))
         else:
-            messagebox.showwarning("No Text", "The PDF file does not contain any text to read.")
+            messagebox.showwarning(t("no_text_title"), t("no_text"))
     except Exception as e:
-        messagebox.showerror("Error", f"An error occurred: {e}")
+        messagebox.showerror(t("error_title"), t("error", error=e))
 
 def draw_studio_logo(canvas, x, y, height, color):
     """Draw the NullPointer Studio logo with its name, centered on x and y."""
@@ -167,20 +171,54 @@ class StartScreen(tk.Canvas):
         # At the end the whole screen slides up and uncovers the window
         self.place_configure(y=-height * progress(ms, 740, self.DURATION))
 
-def main():
-    # Create the main window
-    root = tk.Tk()
-    root.title("PDF to Audio Converter")
+class LanguageSwitch(tk.Frame):
+    """AUTO, PL and EN. A click saves the choice and calls refresh() to show the new texts."""
+
+    def __init__(self, root, refresh):
+        super().__init__(root)
+        self.refresh = refresh
+        self.labels = {}
+        for choice in CHOICES:
+            label = tk.Label(self, text=choice.upper(), font=("Consolas", 9), cursor="hand2")
+            label.bind("<Button-1>", lambda event, choice=choice: self.choose(choice))
+            label.pack(side="left", padx=1)
+            self.labels[choice] = label
+        self.color = label.cget("fg")
+        self.show(load_choice())
+
+    def choose(self, choice):
+        save_choice(choice)
+        self.show(choice)
+
+    def show(self, choice):
+        set_language(choice)
+        for name, label in self.labels.items():
+            label.config(fg=SHADE if name == choice else self.color)
+        self.refresh()
+
+def build_window(root):
     root.geometry("300x150")
 
     # Create a button to start the conversion
-    convert_button = tk.Button(root, text="Select PDF and Convert to Audio", command=convert_pdf_to_audio)
+    convert_button = tk.Button(root, command=convert_pdf_to_audio)
     convert_button.pack(pady=30)
 
     # The studio logo at the bottom of the window
     signature = tk.Canvas(root, width=220, height=20, bg=root.cget("bg"), highlightthickness=0)
     draw_studio_logo(signature, 110, 10, 15, "#6b6b6b")
     signature.pack(side="bottom", pady=8)
+
+    def refresh():
+        root.title(t("window_title"))
+        convert_button.config(text=t("convert"))
+
+    # The language switch in the top right corner
+    LanguageSwitch(root, refresh).place(relx=1, x=-4, y=3, anchor="ne")
+
+def main():
+    # Create the main window
+    root = tk.Tk()
+    build_window(root)
 
     if animations_enabled():
         StartScreen(root)
