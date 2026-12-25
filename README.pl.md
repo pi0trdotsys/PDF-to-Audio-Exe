@@ -89,12 +89,12 @@ Testy obejmują teksty i wybór języka. Samej mowy nie sprawdzają.
 
 Stabilny, zmiany są rzadkie. Znane ograniczenia:
 
-- **Nagranie nie jest prawdziwym MP3.** Nazwa pliku kończy się na `.mp3`, ale silnik mowy Windowsa zapisuje w nim dźwięk WAV. Jeśli odtwarzacz odrzuci plik, zmień rozszerzenie na `.wav`.
+- **Gotowe pliki `.exe` nadal nadają nagraniu końcówkę `.mp3`,** choć w środku jest WAV. Jeśli odtwarzacz odrzuci plik, zmień rozszerzenie na `.wav`. Wersja ze źródeł zapisuje `.wav`.
 - **Gotowe pliki `.exe` są tylko po angielsku.** Powstały, zanim program dostał polski interfejs i ekran startowy. Obie nowości działają na razie w wersji ze źródeł.
 - Skanów bez warstwy tekstowej nie da się przeczytać.
 - Program używa domyślnego głosu systemu i stałego tempa. Najpierw ustaw głos w języku dokumentu.
 - Okno nie reaguje, dopóki zamiana się nie skończy.
-- Program jest przeznaczony dla Windowsa. Na macOS zamiana nigdy się nie kończy i plik nie powstaje, bo silnik mowy tego systemu nie przyjmuje nazwy pliku z końcówką `.mp3`.
+- Program jest przeznaczony dla Windowsa.
 
 ## Licencja
 

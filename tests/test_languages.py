@@ -99,10 +99,10 @@ class ConsoleTests(TemporarySettings):
         return result.stdout
 
     def test_messages_follow_the_language_option(self):
-        self.assertIn("The text has been saved as sample.mp3", self.run_console("sample", "--lang", "en"))
-        self.assertIn("Tekst zapisano jako sample.mp3", self.run_console("sample", "--lang", "pl"))
+        self.assertIn("The text has been saved as sample.wav", self.run_console("sample", "--lang", "en"))
+        self.assertIn("Tekst zapisano jako sample.wav", self.run_console("sample", "--lang", "pl"))
         self.assertIn("nie ma pliku „other.pdf”", self.run_console("other", "--lang", "pl"))
-        self.assertTrue((self.folder / "sample.mp3").exists())
+        self.assertTrue((self.folder / "sample.wav").exists())
 
 
 @unittest.skipIf(tk is None, "tkinter is not installed")
@@ -143,6 +143,19 @@ class WindowTests(TemporarySettings):
             gui.convert_pdf_to_audio()
         self.assertEqual(ask.call_args.kwargs["title"], "Wybierz plik PDF")
         error.assert_called_once_with("Nieprawidłowy plik", "Wybierz prawidłowy plik PDF.")
+
+    def test_capital_extension_is_a_pdf_and_the_audio_is_saved_as_wav(self):
+        reader = mock.Mock(pages=[mock.Mock(extract_text=lambda: "Hello")])
+        engine = mock.Mock()
+        libraries = {"PyPDF2": mock.Mock(PdfReader=lambda _: reader), "pyttsx3": mock.Mock(init=lambda: engine)}
+        with (mock.patch.dict(sys.modules, libraries),
+              mock.patch.object(gui.filedialog, "askopenfilename", return_value="/x/REPORT.PDF"),
+              mock.patch.object(gui.messagebox, "showerror") as error,
+              mock.patch.object(gui.messagebox, "showinfo") as info):
+            gui.convert_pdf_to_audio()
+        error.assert_not_called()
+        engine.save_to_file.assert_called_once_with("Hello", os.path.join("/x", "REPORT.wav"))
+        self.assertIn("REPORT.wav", info.call_args.args[1])
 
 
 if __name__ == "__main__":

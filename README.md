@@ -89,12 +89,12 @@ The tests cover the texts and the choice of language. They do not check the spee
 
 Stable, with low activity. Known limitations:
 
-- **The audio is not a real MP3.** The file name ends in `.mp3`, but the Windows speech engine writes WAV audio into it. If a player refuses the file, change the extension to `.wav`.
+- **The ready-made `.exe` files still name the audio `.mp3`,** although it is WAV inside. If a player refuses the file, change the extension to `.wav`. The version run from source saves `.wav`.
 - **The ready-made `.exe` files are in English only.** They were built before the program got its Polish interface and start screen. For now both work in the version run from source.
 - Scanned pages without a text layer cannot be read.
 - The program uses the default system voice at a fixed speed. Set a voice in the language of the document first.
 - The window does not respond until the conversion ends.
-- It is meant for Windows. On macOS the conversion never ends and no file appears, because the speech engine of macOS does not accept a file name that ends in `.mp3`.
+- It is meant for Windows.
 
 ## License
 

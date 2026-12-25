@@ -42,18 +42,18 @@ if os.path.exists(pdf_path):
         # Initialize pyttsx3
         engine = pyttsx3.init()
 
-        # Save the speech to an mp3 file
-        mp3_output = file_name.replace(".pdf", ".mp3")
-        mp3_path = os.path.join(current_directory, mp3_output)
+        # The Windows speech engine writes WAV, whatever the file is called
+        wav_output = file_name.replace(".pdf", ".wav")
+        wav_path = os.path.join(current_directory, wav_output)
 
         # Set voice and speed settings
         engine.setProperty('rate', 200)  # Set speed (default is 200)
 
         # Convert text to speech
-        engine.save_to_file(text, mp3_path)
+        engine.save_to_file(text, wav_path)
         engine.runAndWait()
         
-        print(t("saved_here", file=mp3_output))
+        print(t("saved_here", file=wav_output))
     else:
         print(t("no_text"))
 else:

@@ -35,7 +35,7 @@ def convert_pdf_to_audio():
         return
 
     # Check if the selected file is a PDF
-    if not pdf_path.endswith('.pdf'):
+    if not pdf_path.lower().endswith('.pdf'):
         messagebox.showerror(t("invalid_title"), t("invalid"))
         return
 
@@ -54,18 +54,18 @@ def convert_pdf_to_audio():
             # Initialize pyttsx3
             engine = pyttsx3.init()
 
-            # Save the speech to an mp3 file
-            mp3_output = os.path.splitext(os.path.basename(pdf_path))[0] + ".mp3"
-            mp3_path = os.path.join(os.path.dirname(pdf_path), mp3_output)
+            # The Windows speech engine writes WAV, whatever the file is called
+            wav_output = os.path.splitext(os.path.basename(pdf_path))[0] + ".wav"
+            wav_path = os.path.join(os.path.dirname(pdf_path), wav_output)
 
             # Set voice and speed settings
             engine.setProperty('rate', 200)  # Set speed (default is 200)
 
             # Convert text to speech
-            engine.save_to_file(text, mp3_path)
+            engine.save_to_file(text, wav_path)
             engine.runAndWait()
 
-            messagebox.showinfo(t("success_title"), t("success", file=mp3_output))
+            messagebox.showinfo(t("success_title"), t("success", file=wav_output))
         else:
             messagebox.showwarning(t("no_text_title"), t("no_text"))
     except Exception as e:
